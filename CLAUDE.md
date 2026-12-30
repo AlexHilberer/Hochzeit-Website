@@ -163,5 +163,4 @@ Bias: caution over speed. For trivial tasks, use judgment.
 ## Open Tasks
 
 - [ ] Ceremony/party start times and countdown hour (countdown assumes 14:00) in `src/*.html` (reason: times not provided yet)
-- [ ] Add photos to `src/images/` and swap the `.photo-placeholder` (reason: photos come later)
 - [ ] GitHub Actions deploy workflow (reason: deploy currently via `npm run deploy`)

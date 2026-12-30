@@ -102,10 +102,6 @@ main { max-width: 720px; margin: 0 auto; padding: 0 16px 4rem; }
 .divider::after { background: linear-gradient(90deg, var(--gold), transparent); }
 .divider img { width: 46px; }
 
-.photo { margin: 0 0 2rem; aspect-ratio: 3 / 2; border: 1px solid var(--gold); padding: 8px; }
-.photo-placeholder { display: grid; place-items: center; font-style: italic; color: var(--cream-soft); }
-.photo img { width: 100%; height: 100%; object-fit: cover; }
-
 .venues { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
 .venue { text-align: center; display: flex; flex-direction: column; align-items: center; }
 .venue iframe, .venue address { align-self: stretch; }
