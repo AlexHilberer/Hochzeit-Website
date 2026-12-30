@@ -169,6 +169,21 @@ input[type='text'], input[type='password'] {
   width: 100%;
 }
 input:focus { outline: 3px solid var(--gold); outline-offset: 1px; }
+.password-field { position: relative; display: block; }
+.password-field input { padding-right: 2.8rem; }
+.password-toggle {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 2.8rem;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+.password-toggle svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.password-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; border-radius: 8px; }
 
 button, .button {
   font: inherit;
