@@ -43,13 +43,21 @@ a { color: var(--gold); }
   z-index: 0;
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
 }
-.decor { animation: sway 7s ease-in-out infinite alternate; }
+.decor { animation: wind 6s ease-in-out infinite; }
 /* Each corner flips around its own screen corner so the sway pivots there. */
 .decor-top-left { left: 0; top: 0; transform-origin: 0 0; }
-.decor-top-right { right: 0; top: 0; transform-origin: 100% 0; transform: translateX(-100%) scaleX(-1); animation-delay: -3s; }
-.decor-bottom-left { left: 0; bottom: 0; transform-origin: 0 100%; transform: translateY(-100%) scaleY(-1); animation-delay: -5s; }
-.decor-bottom-right { right: 0; bottom: 0; transform-origin: 100% 100%; transform: translate(-100%, -100%) rotate(180deg); animation-delay: -7s; }
-@keyframes sway { from { rotate: -1.8deg; } to { rotate: 1.5deg; } }
+.decor-top-right { right: 0; top: 0; transform-origin: 100% 0; transform: translateX(-100%) scaleX(-1); animation-duration: 6.8s; animation-delay: -2s; }
+.decor-bottom-left { left: 0; bottom: 0; transform-origin: 0 100%; transform: translateY(-100%) scaleY(-1); animation-duration: 7.4s; animation-delay: -4s; }
+.decor-bottom-right { right: 0; bottom: 0; transform-origin: 100% 100%; transform: translate(-100%, -100%) rotate(180deg); animation-duration: 6.4s; animation-delay: -1s; }
+/* Uneven steps read as gusts rather than a metronome. */
+@keyframes wind {
+  0%, 100% { rotate: 0deg; }
+  18% { rotate: 2.4deg; }
+  30% { rotate: 1deg; }
+  52% { rotate: 3deg; }
+  70% { rotate: 0.6deg; }
+  84% { rotate: 1.8deg; }
+}
 
 /* Continuous watercolor vine framing every page edge. */
 body::before {

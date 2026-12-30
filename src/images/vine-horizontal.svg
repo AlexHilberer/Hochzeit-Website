@@ -2,12 +2,12 @@
   <defs>
   <filter id="wc" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="4" result="warp"/>
-    <feDisplacementMap in="SourceGraphic" in2="warp" scale="6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
-    <feGaussianBlur in="rough" stdDeviation="0.7" result="soft"/>
-    <feGaussianBlur in="rough" stdDeviation="2.5" result="wide"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+    <feGaussianBlur in="rough" stdDeviation="0.3" result="soft"/>
+    <feGaussianBlur in="rough" stdDeviation="1.6" result="wide"/>
     <feComposite in="soft" in2="wide" operator="arithmetic" k1="0" k2="1.45" k3="-0.45" k4="0" result="pooled"/>
     <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="9" result="paper"/>
-    <feColorMatrix in="paper" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.25 1.1" result="paperMask"/>
+    <feColorMatrix in="paper" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.12 1.05" result="paperMask"/>
     <feComposite in="pooled" in2="paperMask" operator="in"/>
   </filter></defs>
   <g filter="url(#wc)">
