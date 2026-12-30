@@ -61,7 +61,7 @@ GitHub repo ──(GitHub Actions, auto-created by SWA)──► deploy on every
 ```
 /src                         static frontend (SWA app_location)
   index.html                 welcome + login
-  rsvp.html                  RSVP form (needs guest cookie)
+  anmeldung.html             RSVP form at /anmeldung (needs guest cookie)
   admin/index.html           admin login + dashboard
   css/theme.css              wood theme, typography, layout
   js/login.js  js/rsvp.js  js/admin.js
@@ -108,7 +108,7 @@ Dependencies (api): `@azure/functions`, `@azure/cosmos`. Dev only: `@azure/stati
 - **Fonts (Google Fonts):** *Great Vibes* for names and headings, *Cormorant Garamond* for body text.
 - **Pages:**
   1. `index.html` – Hero: names, date, place, countdown, photo placeholder, login form.
-  2. `rsvp.html` – "Hallo Familie Müller!" One card per attending guest (people who decline are simply not entered) with food choice and an allergies field, plus a message to the couple and a save button. After saving: a thank-you message, and the answers can be changed until the deadline.
+  2. `anmeldung.html` – "Hallo Familie Müller!" One card per attending guest (people who decline are simply not entered) with food choice and an allergies field, plus a message to the couple and a save button. After saving: a thank-you message, and the answers can be changed until the deadline.
   3. `admin/` – summary tiles (Zusagen / offen / vegetarisch / vegan), a table of invitations, a "Neue Einladung" dialog that shows the generated login details with a print/copy button, plus edit, delete, reset password and CSV export.
 - Works on phones first (most guests will open it on a phone), and keeps good contrast so it's easy to read.
 - **Photo slots** are marked in the HTML (`images/hero.jpg`, `images/gallery/*`), so photos can simply be dropped in later.

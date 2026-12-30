@@ -11,7 +11,7 @@ Priority: explicit user instruction > this file > agent defaults.
 - **Name:** Hochzeit-Website (Azure resources use the generic `name_prefix`, default `rsvptest`)
 - **Purpose:** Wedding RSVP site: guests log in with credentials from their invitation and answer attendance, diet and allergies.
 - **Stack:** Plain HTML/CSS/JS, Azure Functions v4 (Node 20, ESM) as SWA managed API, Cosmos DB for NoSQL, Terraform (azurerm ~> 4). German UI.
-- **Entry point(s):** `src/index.html`, `src/rsvp.html`, `src/admin/index.html`; API `api/src/functions/index.js`. Full plan: `docs/PLAN.md`.
+- **Entry point(s):** `src/index.html`, `src/anmeldung.html`, `src/admin/index.html`; API `api/src/functions/index.js`. Full plan: `docs/PLAN.md`.
 - **Dependencies:** api: `@azure/functions` (Functions runtime), `@azure/cosmos` (DB SDK). Root dev: `@azure/static-web-apps-cli` (local emulator + deploy), `azure-functions-core-tools` (runs the API locally).
 - **Node:** installed from the official tarball in `~/.local/node20`, symlinked into `~/.local/bin`.
 
@@ -140,7 +140,8 @@ Bias: caution over speed. For trivial tasks, use judgment.
 - Azure Functions reserves the route prefix `admin`; admin API routes live under `/api/manage/*`.
 - Only one Cosmos DB free-tier account per subscription; free tier can only be set at creation.
 - `wood.svg` is not horizontally seamless: keep `background-size: max(1800px, 100%) auto` so it never repeats sideways (visible seam on wide screens).
-- Venues (rsvp.html, after login): keyless Google Maps iframes (`output=embed`, no consent banner by user choice: family-only site) + route links; CSP allows `frame-src https://www.google.com`.
+- URLs omit `.html` (`trailingSlash: "never"` in `staticwebapp.config.json`): link to `/anmeldung`, not `/anmeldung.html`.
+- Venues (anmeldung.html, after login): keyless Google Maps iframes (`output=embed`, no consent banner by user choice: family-only site) + route links; CSP allows `frame-src https://www.google.com`.
 - Guests add only the people who attend (Vorname, Nachname, Essen alles/vegetarisch, Allergien, max 10; no Zusage field); admins only create the invitation login. Invitations carry `createdAt`, `updatedAt` (any change) and `respondedAt`; older records may lack `updatedAt`.
 - Preview pages visually: serve a copy of `src/` on localhost and use `firefox --headless --screenshot` (snap Firefox cannot write to /tmp).
 - SWA in `westeurope` rejects new subscriptions ("not accepting new customers"); the deployed subscription sets `static_web_app_location = "eastus2"` in tfvars (API runs in the US, Cosmos data stays in Germany).

@@ -14,7 +14,7 @@ form.addEventListener('submit', async (event) => {
   });
   button.disabled = false;
   if (result.ok) {
-    window.location.href = '/rsvp';
+    window.location.href = '/anmeldung';
   } else {
     errorElement.textContent = errorText(result);
   }

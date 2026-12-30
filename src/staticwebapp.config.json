@@ -11,6 +11,11 @@
   },
   "routes": [
     {
+      "route": "/index",
+      "redirect": "/",
+      "statusCode": 301
+    },
+    {
       "route": "/api/*",
       "headers": {
         "Cache-Control": "no-store"
