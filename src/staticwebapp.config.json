@@ -1,4 +1,5 @@
 {
+  "trailingSlash": "never",
   "platform": {
     "apiRuntime": "node:20"
   },
