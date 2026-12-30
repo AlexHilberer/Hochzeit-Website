@@ -33,7 +33,7 @@ body {
   /* Even dark wash keeps light text readable; the vignette softens the edges. */
   background:
     radial-gradient(ellipse at 50% 35%, rgba(20, 11, 4, 0.25), rgba(20, 11, 4, 0.6) 100%),
-    var(--wood) url('/images/wood.svg') center top / max(1800px, 100%) auto repeat-y;
+    var(--wood) url('/images/wood.webp') center top / max(1800px, 100%) auto repeat-y;
   background-attachment: fixed, scroll;
 }
 
@@ -96,10 +96,10 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background:
-    url('/images/vine-horizontal.svg') left top / 480px 100px repeat-x,
-    url('/images/vine-horizontal.svg') left bottom / 480px 100px repeat-x,
-    url('/images/vine-vertical.svg') left top / 100px 480px repeat-y,
-    url('/images/vine-vertical.svg') right top / 100px 480px repeat-y;
+    url('/images/vine-horizontal.webp') left top / 480px 100px repeat-x,
+    url('/images/vine-horizontal.webp') left bottom / 480px 100px repeat-x,
+    url('/images/vine-vertical.webp') left top / 100px 480px repeat-y,
+    url('/images/vine-vertical.webp') right top / 100px 480px repeat-y;
 }
 
 .hero, main, footer { position: relative; z-index: 1; }
@@ -246,8 +246,8 @@ footer img { width: 54px; }
 @media (max-width: 760px) {
   body::before {
     background:
-      url('/images/vine-horizontal.svg') left top / 288px 60px repeat-x,
-      url('/images/vine-horizontal.svg') left bottom / 288px 60px repeat-x;
+      url('/images/vine-horizontal.webp') left top / 288px 60px repeat-x,
+      url('/images/vine-horizontal.webp') left bottom / 288px 60px repeat-x;
   }
   .venues { width: auto; margin-inline: 0; }
   .venue iframe { height: 300px; }
