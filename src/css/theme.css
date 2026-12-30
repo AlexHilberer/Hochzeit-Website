@@ -62,7 +62,7 @@ a { color: var(--gold); }
 @keyframes wind-stand { from { translate: 0 0; rotate: -0.2deg; } to { translate: 5px 0; rotate: 1.6deg; } }
 
 /* Drifting leaves (created by leaves.js): fly across, bob up and down, tumble; each layer is one animation. */
-.leaves { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.leaves { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 .leaf { position: absolute; left: 0; top: var(--top); will-change: transform; animation: leaf-fly var(--fly) linear var(--delay) infinite; }
 .leaf > div { animation: leaf-bob var(--bob) ease-in-out infinite alternate; }
 .leaf img { display: block; width: var(--size); animation: leaf-tumble var(--spin) linear infinite; }
