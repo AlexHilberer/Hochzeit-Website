@@ -115,8 +115,8 @@ Bias: caution over speed. For trivial tasks, use judgment.
 | `src/` | Static frontend (SWA app location); `staticwebapp.config.json` sets CSP and Node 20 runtime |
 | `src/css/theme.css` | Theme: light text directly on darkened wood, no cards (user preference); `admin.css` adds a light panel for tables |
 | `src/favicon.*`, `src/apple-touch-icon.png` | Tab/home-screen icon (gold rings on wood brown); PNG/ICO rendered from `favicon.svg` with ImageMagick (flat colours only, it ignores gradients) |
-| `src/images/` | SVG artwork: `wood.svg` (feTurbulence grain), `rings.svg`, `rings-animated.svg` (hero; SMIL because the CSP blocks inline `<style>` in SVGs); `flowers-corner.svg` + `vine-*.svg` are generated (watercolor filter) |
-| `src/js/` | One module per page (`home`, `rsvp`, `admin`) plus `api.js` fetch helper |
+| `src/images/` | SVG artwork: `wood.svg` (feTurbulence grain), `rings.svg`, `rings-animated.svg` (hero; SMIL because the CSP blocks inline `<style>` in SVGs), `leaf.svg`/`petal.svg` (drifting leaves); `flowers-corner.svg` + `vine-*.svg` are generated (watercolor filter) |
+| `src/js/` | One module per page (`home`, `rsvp`, `admin`) plus `api.js` fetch helper and `leaves.js` (drifting leaves) |
 | `api/src/functions/index.js` | Registers HTTP routes, reads app settings, adapts requests |
 | `api/src/handlers/` | Guest and admin handlers; take a `store` so tests use a fake |
 | `api/src/lib/` | Passwords (scrypt), signed session cookies, invitation validation/summary/CSV, Cosmos store |
@@ -139,7 +139,7 @@ Bias: caution over speed. For trivial tasks, use judgment.
 
 - Azure Functions reserves the route prefix `admin`; admin API routes live under `/api/manage/*`.
 - Only one Cosmos DB free-tier account per subscription; free tier can only be set at creation.
-- Wind animation: corners and the four `.vine` strips share one 3.5 s alternate timeline, one animation per element; layering animations (`animation-composition`) fell back to main-thread painting and made the vines step pixel by pixel. `body { overflow: clip }` keeps swaying decor from changing the page size, so `overflow-x: hidden` lives on `html`.
+- Wind animation: corner flowers sway (`wind-hang`/`wind-stand`, one animation per element) and `js/leaves.js` adds drifting leaves/petals (home + Anmeldung). Vines stay static: slow pure translations get pixel-snapped and looked jerky in every variant tried. `body { overflow: clip }` keeps swaying decor from changing the page size, so `overflow-x: hidden` lives on `html`.
 - `wood.svg` is not horizontally seamless: keep `background-size: max(1800px, 100%) auto` so it never repeats sideways (visible seam on wide screens).
 - URLs omit `.html` (`trailingSlash: "never"` in `staticwebapp.config.json`): link to `/anmeldung`, not `/anmeldung.html`.
 - Venues (anmeldung.html, after login): keyless Google Maps iframes (`output=embed`, no consent banner by user choice: family-only site) + route links; CSP allows `frame-src https://www.google.com`.

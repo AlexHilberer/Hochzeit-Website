@@ -52,24 +52,36 @@ a { color: var(--gold); }
 .decor-bottom-left { left: 0; bottom: 0; transform-origin: 0 100%; transform: translateY(-100%) scaleY(-1); }
 .decor-bottom-right { right: 0; bottom: 0; transform-origin: 100% 100%; transform: translate(-100%, -100%) rotate(180deg); }
 
-/* One wind timeline for the whole garland; a single animation per element keeps it on the GPU and smooth. */
-.decor, .vine { will-change: transform; animation: 3.5s ease-in-out infinite alternate; }
+/* Corner flowers sway with a left-to-right wind; one animation per element keeps it on the GPU. */
+.decor { will-change: transform; animation: 3.5s ease-in-out infinite alternate; }
 .decor-top-left, .decor-top-right { animation-name: wind-hang; }
 .decor-bottom-left, .decor-bottom-right { animation-name: wind-stand; }
-.vine { animation-name: wind-drift; }
 @keyframes wind-hang { from { translate: 0 0; rotate: 0.2deg; } to { translate: 5px 0; rotate: -1.6deg; } }
 @keyframes wind-stand { from { translate: 0 0; rotate: -0.2deg; } to { translate: 5px 0; rotate: 1.6deg; } }
-@keyframes wind-drift { from { translate: 0 0; } to { translate: 5px 0; } }
+
+/* Drifting leaves (created by leaves.js): fly across, bob up and down, tumble; each layer is one animation. */
+.leaves { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.leaf { position: absolute; left: 0; top: var(--top); will-change: transform; animation: leaf-fly var(--fly) linear var(--delay) infinite; }
+.leaf > div { animation: leaf-bob var(--bob) ease-in-out infinite alternate; }
+.leaf img { display: block; width: var(--size); animation: leaf-tumble var(--spin) linear infinite; }
+@keyframes leaf-fly { from { translate: -60px 0; } to { translate: calc(100vw + 60px) var(--fall); } }
+@keyframes leaf-bob { from { translate: 0 -20px; } to { translate: 0 20px; } }
+@keyframes leaf-tumble { from { rotate: 1 0.6 0.2 0deg; } to { rotate: 1 0.6 0.2 360deg; } }
 
 
 /* Continuous watercolor vine framing every page edge. */
-.vine { position: absolute; pointer-events: none; z-index: 0; }
-.vine-left, .vine-right { top: 0; bottom: 0; width: 100px; background: url('/images/vine-vertical.svg') left top / 100px 480px repeat-y; }
-.vine-left { left: 0; }
-.vine-right { right: 0; }
-.vine-top, .vine-bottom { left: 0; right: 0; height: 100px; background: url('/images/vine-horizontal.svg') left top / 480px 100px repeat-x; }
-.vine-top { top: 0; }
-.vine-bottom { bottom: 0; }
+body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    url('/images/vine-horizontal.svg') left top / 480px 100px repeat-x,
+    url('/images/vine-horizontal.svg') left bottom / 480px 100px repeat-x,
+    url('/images/vine-vertical.svg') left top / 100px 480px repeat-y,
+    url('/images/vine-vertical.svg') right top / 100px 480px repeat-y;
+}
 
 .hero, main, footer { position: relative; z-index: 1; }
 
@@ -91,7 +103,7 @@ a { color: var(--gold); }
 .hero h1 { font-size: clamp(3.4rem, 12vw, 6.2rem); line-height: 1.2; margin-bottom: 1rem; }
 .hero .rings { width: 90px; margin: 0 auto 1.25rem; display: block; }
 @media (prefers-reduced-motion: reduce) {
-  .decor, .vine { animation: none; }
+  .decor { animation: none; }
 }
 .hero .date { font-family: var(--font-heading); font-size: 1.7rem; font-weight: 600; margin: 0 0 0.4rem; }
 .hero .place { margin: 0; color: var(--cream-soft); }
@@ -193,8 +205,11 @@ footer { text-align: center; padding: 0 16px 6rem; }
 footer img { width: 54px; }
 
 @media (max-width: 760px) {
-  .vine-left, .vine-right { display: none; }
-  .vine-top, .vine-bottom { height: 60px; background-size: 288px 60px; }
+  body::before {
+    background:
+      url('/images/vine-horizontal.svg') left top / 288px 60px repeat-x,
+      url('/images/vine-horizontal.svg') left bottom / 288px 60px repeat-x;
+  }
   .venues { width: auto; margin-inline: 0; }
   .venue iframe { height: 300px; }
 }
