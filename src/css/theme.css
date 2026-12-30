@@ -52,35 +52,25 @@ a { color: var(--gold); }
 .decor-bottom-left { left: 0; bottom: 0; transform-origin: 0 100%; transform: translateY(-100%) scaleY(-1); }
 .decor-bottom-right { right: 0; bottom: 0; transform-origin: 100% 100%; transform: translate(-100%, -100%) rotate(180deg); }
 
-/* One left-to-right wind field: same gusts everywhere, arriving 0.6 s later on the right. */
-.decor-top-left, .decor-top-right { animation: gust-hang 7s ease-in-out infinite; }
-.decor-bottom-left, .decor-bottom-right { animation: gust-stand 7s ease-in-out infinite; }
-.decor-top-left, .decor-bottom-left { animation-delay: -0.6s; }
-body::before, body::after { animation: gust-drift 7s ease-in-out -0.3s infinite; }
-@keyframes gust-hang {
-  0%, 100% { rotate: 0deg; }
-  18% { rotate: -2.4deg; }
-  30% { rotate: -1deg; }
-  52% { rotate: -3deg; }
-  70% { rotate: -0.6deg; }
-  84% { rotate: -1.8deg; }
+/* Corners and vines share one wind timeline so the garland moves as one piece; corners also bend a little. */
+.decor, body::before, body::after { will-change: translate, rotate; }
+body::before, body::after { animation: drift 7s ease-in-out infinite alternate, flutter 2.3s ease-in-out infinite alternate; }
+.decor-top-left, .decor-top-right {
+  animation: drift 7s ease-in-out infinite alternate, flutter 2.3s ease-in-out infinite alternate,
+    hang 7s ease-in-out infinite alternate, hang-flutter 2.3s ease-in-out infinite alternate;
 }
-@keyframes gust-stand {
-  0%, 100% { rotate: 0deg; }
-  18% { rotate: 2.4deg; }
-  30% { rotate: 1deg; }
-  52% { rotate: 3deg; }
-  70% { rotate: 0.6deg; }
-  84% { rotate: 1.8deg; }
+.decor-bottom-left, .decor-bottom-right {
+  animation: drift 7s ease-in-out infinite alternate, flutter 2.3s ease-in-out infinite alternate,
+    stand 7s ease-in-out infinite alternate, stand-flutter 2.3s ease-in-out infinite alternate;
 }
-@keyframes gust-drift {
-  0%, 100% { translate: 0 0; }
-  18% { translate: 3px 0; }
-  30% { translate: 1.2px 0; }
-  52% { translate: 4px 0; }
-  70% { translate: 0.8px 0; }
-  84% { translate: 2.2px 0; }
-}
+.decor, body::before, body::after { animation-composition: replace, add, replace, add; }
+@keyframes drift { from { translate: -1px 0; } to { translate: 5px 0; } }
+@keyframes flutter { from { translate: -1px 0; } to { translate: 1px 0; } }
+@keyframes hang { from { rotate: 0.3deg; } to { rotate: -1.6deg; } }
+@keyframes hang-flutter { from { rotate: 0.3deg; } to { rotate: -0.3deg; } }
+@keyframes stand { from { rotate: -0.3deg; } to { rotate: 1.6deg; } }
+@keyframes stand-flutter { from { rotate: -0.3deg; } to { rotate: 0.3deg; } }
+
 
 /* Continuous watercolor vine framing every page edge: sides in ::before, top and bottom in ::after. */
 body::before, body::after {
