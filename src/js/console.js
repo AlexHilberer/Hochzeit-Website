@@ -2,6 +2,7 @@
 import { api, errorText } from './api.js';
 
 const WEDDING = new Date('2027-08-21T14:00:00+02:00');
+const DAY_AFTER_WEDDING = new Date('2027-08-22T00:00:00+02:00');
 const GOLD = 'color:#d2b072';
 const MUTED = 'color:#9a8a74';
 const BANNER = 'background:#3a2618;color:#f3d9a4;font-size:18px;font-weight:bold;line-height:2;padding:0 14px;border:2px solid #d2b072;border-radius:6px';
@@ -28,7 +29,7 @@ const RINGS = String.raw`
 `;
 
 function timeLeft() {
-  const seconds = Math.max(0, Math.floor((WEDDING - Date.now()) / 1000));
+  const seconds = Math.floor((WEDDING - Date.now()) / 1000);
   return {
     tage: Math.floor(seconds / 86400),
     stunden: Math.floor((seconds % 86400) / 3600),
@@ -49,9 +50,11 @@ window.hochzeit = () => {
 };
 
 window.countdown = () => {
+  if (Date.now() >= DAY_AFTER_WEDDING) return 'Wir haben geheiratet – danke, dass ihr dabei wart! 💍';
+  if (Date.now() >= WEDDING) return 'Heute ist der große Tag! 💍';
   const { tage, stunden, minuten, sekunden } = timeLeft();
   console.log(`%c${tage} Tage, ${stunden} Std, ${minuten} Min, ${sekunden} Sek`, `${GOLD};font-size:16px`);
-  return Date.now() >= WEDDING ? 'Heute ist der Tag! 🥂' : '⏳';
+  return '⏳';
 };
 
 const hintAtEffects = () => console.log('%c🥂 Was wäre eine Hochzeit ohne feuerwerk() … oder ohne party()?', BANNER);

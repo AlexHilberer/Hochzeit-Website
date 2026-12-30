@@ -27,9 +27,20 @@ form.addEventListener('submit', async (event) => {
 
 const countdown = document.getElementById('countdown');
 const weddingDate = new Date(countdown.dataset.date);
+const dayAfterWedding = new Date(weddingDate);
+dayAfterWedding.setHours(24, 0, 0, 0);
 
 function renderCountdown() {
-  const remaining = Math.max(0, weddingDate - Date.now());
+  const remaining = weddingDate - Date.now();
+  if (remaining <= 0) {
+    const message = document.createElement('p');
+    message.className = 'countdown-message';
+    message.textContent = Date.now() < dayAfterWedding
+      ? 'Heute ist der große Tag! 💍'
+      : 'Wir haben geheiratet – danke, dass ihr dabei wart!';
+    countdown.replaceChildren(message);
+    return;
+  }
   const parts = [
     [Math.floor(remaining / 86_400_000), 'Tage'],
     [Math.floor(remaining / 3_600_000) % 24, 'Stunden'],

@@ -132,6 +132,7 @@ body::before {
 .countdown { display: flex; justify-content: center; gap: 1.75rem; margin-top: 2.25rem; }
 .countdown div { min-width: 4.5rem; }
 .countdown strong { display: block; font-family: var(--font-heading); font-size: 2.6rem; font-weight: 600; line-height: 1; }
+.countdown-message { font-family: var(--font-heading); font-size: 1.9rem; color: var(--gold); margin: 0; }
 .countdown span { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream-soft); }
 
 main { max-width: 720px; margin: 0 auto; padding: 0 16px 4rem; }
