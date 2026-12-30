@@ -52,28 +52,21 @@ a { color: var(--gold); }
 .decor-bottom-left { left: 0; bottom: 0; transform-origin: 0 100%; transform: translateY(-100%) scaleY(-1); }
 .decor-bottom-right { right: 0; bottom: 0; transform-origin: 100% 100%; transform: translate(-100%, -100%) rotate(180deg); }
 
-/* Corners and vines rotate on one wind timeline around where they hang, so the garland moves as one piece. */
-.decor, .vine { will-change: transform; }
-.decor-top-left, .decor-top-right { animation: hang 7s ease-in-out infinite alternate, hang-flutter 2.3s ease-in-out infinite alternate; }
-.decor-bottom-left, .decor-bottom-right { animation: stand 7s ease-in-out infinite alternate, stand-flutter 2.3s ease-in-out infinite alternate; }
-.vine-left, .vine-right { animation: vine-hang 7s ease-in-out infinite alternate, vine-hang-flutter 2.3s ease-in-out infinite alternate; }
-.vine-top, .vine-bottom { animation: vine-flutter 2.3s ease-in-out infinite alternate; }
-.decor, .vine { animation-composition: replace, add; }
-@keyframes hang { from { rotate: 0.3deg; } to { rotate: -1.8deg; } }
-@keyframes hang-flutter { from { rotate: 0.3deg; } to { rotate: -0.3deg; } }
-@keyframes stand { from { rotate: -0.3deg; } to { rotate: 1.8deg; } }
-@keyframes stand-flutter { from { rotate: -0.3deg; } to { rotate: 0.3deg; } }
-/* Vine angles never reach 0: near-zero rotations get pixel-snapped like plain translations. */
-@keyframes vine-hang { from { rotate: -0.06deg; } to { rotate: -0.26deg; } }
-@keyframes vine-hang-flutter { from { rotate: 0.03deg; } to { rotate: -0.03deg; } }
-@keyframes vine-flutter { from { rotate: -0.05deg; } to { rotate: -0.2deg; } }
+/* One wind timeline for the whole garland; a single animation per element keeps it on the GPU and smooth. */
+.decor, .vine { will-change: transform; animation: 3.5s ease-in-out infinite alternate; }
+.decor-top-left, .decor-top-right { animation-name: wind-hang; }
+.decor-bottom-left, .decor-bottom-right { animation-name: wind-stand; }
+.vine { animation-name: wind-drift; }
+@keyframes wind-hang { from { translate: 0 0; rotate: 0.2deg; } to { translate: 5px 0; rotate: -1.6deg; } }
+@keyframes wind-stand { from { translate: 0 0; rotate: -0.2deg; } to { translate: 5px 0; rotate: 1.6deg; } }
+@keyframes wind-drift { from { translate: 0 0; } to { translate: 5px 0; } }
 
 
 /* Continuous watercolor vine framing every page edge. */
 .vine { position: absolute; pointer-events: none; z-index: 0; }
 .vine-left, .vine-right { top: 0; bottom: 0; width: 100px; background: url('/images/vine-vertical.svg') left top / 100px 480px repeat-y; }
-.vine-left { left: 0; transform-origin: 0 0; }
-.vine-right { right: 0; transform-origin: 100% 0; }
+.vine-left { left: 0; }
+.vine-right { right: 0; }
 .vine-top, .vine-bottom { left: 0; right: 0; height: 100px; background: url('/images/vine-horizontal.svg') left top / 480px 100px repeat-x; }
 .vine-top { top: 0; }
 .vine-bottom { bottom: 0; }

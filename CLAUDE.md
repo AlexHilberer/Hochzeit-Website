@@ -139,7 +139,7 @@ Bias: caution over speed. For trivial tasks, use judgment.
 
 - Azure Functions reserves the route prefix `admin`; admin API routes live under `/api/manage/*`.
 - Only one Cosmos DB free-tier account per subscription; free tier can only be set at creation.
-- Wind animation: corners and the four `.vine` strips rotate on one timeline around their hanging point (combined via `animation-composition: add`); pure translations and near-zero rotations get pixel-snapped and look jerky. `body { overflow: clip }` keeps swaying decor from changing the page size, so `overflow-x: hidden` lives on `html`.
+- Wind animation: corners and the four `.vine` strips share one 3.5 s alternate timeline, one animation per element; layering animations (`animation-composition`) fell back to main-thread painting and made the vines step pixel by pixel. `body { overflow: clip }` keeps swaying decor from changing the page size, so `overflow-x: hidden` lives on `html`.
 - `wood.svg` is not horizontally seamless: keep `background-size: max(1800px, 100%) auto` so it never repeats sideways (visible seam on wide screens).
 - URLs omit `.html` (`trailingSlash: "never"` in `staticwebapp.config.json`): link to `/anmeldung`, not `/anmeldung.html`.
 - Venues (anmeldung.html, after login): keyless Google Maps iframes (`output=embed`, no consent banner by user choice: family-only site) + route links; CSP allows `frame-src https://www.google.com`.
