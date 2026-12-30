@@ -3,12 +3,20 @@ const WEDDING = new Date('2027-08-21T14:00:00+02:00');
 const GOLD = 'color:#d2b072';
 const MUTED = 'color:#9a8a74';
 
+const DIAMOND = String.raw`
+              *   .   *
+                 /_\
+                 \ /`;
 const RINGS = String.raw`
-      ____    ____
-    /  __  \/  __  \
-   |  /  \ || /  \  |
-   |  \__/ || \__/  |
-    \______/\______/
+          .-~~~~~-V-.     .-~~~~~~~-.
+        .'           '. .'           '.
+       /               X               \
+      |               / \               |
+      |              |   |              |
+      |               \ /               |
+       \               X               /
+        '.           .' '.           .'
+          '-.......-'     '-.......-'
 `;
 
 function timeLeft() {
@@ -38,7 +46,7 @@ window.countdown = () => {
   return Date.now() >= WEDDING ? 'Heute ist der Tag! 🥂' : '⏳';
 };
 
-console.log(`%c${RINGS}`, `${GOLD};font-family:monospace;line-height:1.1`);
+console.log(`%c${DIAMOND}%c${RINGS}`, 'color:#fffaf0;font-family:monospace;line-height:1.1', `${GOLD};font-family:monospace;line-height:1.1`);
 console.log('%cLena & Alexander', `${GOLD};font-family:Georgia,serif;font-size:28px;font-style:italic`);
 console.log(
   '%cNa, F12 gedrückt? 👀 Dann seid ihr hier genau richtig.\n\n%c  hochzeit()   %calles Wichtige als Tabelle\n%c  countdown()  %cwie lange noch?',
