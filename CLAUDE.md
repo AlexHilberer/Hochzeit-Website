@@ -145,6 +145,7 @@ Bias: caution over speed. For trivial tasks, use judgment.
 - Guests add only the people who attend (Vorname, Nachname, Essen alles/vegetarisch, Allergien, max 10; no Zusage field); admins manage invitation logins (username/password chosen or generated, editable later; passwords are only stored hashed, so they can be reset but never shown again). Invitations carry `createdAt`, `updatedAt` (any change) and `respondedAt`; older records may lack `updatedAt`.
 - Preview pages visually: serve a copy of `src/` on localhost and use `firefox --headless --screenshot` (snap Firefox cannot write to /tmp).
 - SWA in `westeurope` rejects new subscriptions ("not accepting new customers"); the deployed subscription sets `static_web_app_location = "eastus2"` in tfvars (API runs in the US, Cosmos data stays in Germany).
+- API latency: functions run in East US 2, Cosmos in Germany (~0.4 s per DB call) and Free-plan functions cold-start after idle; the home page calls `GET /api/warm-up` on load to hide the cold start.
 - azurerm auto-registers resource providers and hangs while `Microsoft.Automation` is stuck "Registering": run terraform with `ARM_RESOURCE_PROVIDER_REGISTRATIONS=none` (DocumentDB, Web, Consumption are registered).
 - Terraform state is local (`infra/terraform.tfstate`, gitignored) and holds secrets. Back it up or move to a remote backend before handing over.
 
