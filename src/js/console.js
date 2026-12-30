@@ -4,6 +4,7 @@ import { api, errorText } from './api.js';
 const WEDDING = new Date('2027-08-21T14:00:00+02:00');
 const GOLD = 'color:#d2b072';
 const MUTED = 'color:#9a8a74';
+const BANNER = 'background:#3a2618;color:#f3d9a4;font-size:18px;font-weight:bold;padding:10px 18px;border:2px solid #d2b072;border-radius:8px';
 const ERROR = 'color:#ffb4a6';
 const EFFECTS = { feuerwerk: ['./fireworks.js', '🎆'], party: ['./party.js', '🪩'] };
 const stopEffects = {};
@@ -53,7 +54,7 @@ window.countdown = () => {
   return Date.now() >= WEDDING ? 'Heute ist der Tag! 🥂' : '⏳';
 };
 
-const hintAtEffects = () => console.log('%cWas wäre eine Hochzeit ohne Feuerwerk … oder ohne Party? 🥂', `${MUTED};font-style:italic`);
+const hintAtEffects = () => console.log('%c🥂 Was wäre eine Hochzeit ohne Feuerwerk … oder ohne Party?', BANNER);
 
 window.login = (username, password) => {
   if (!username || !password) {
@@ -65,7 +66,7 @@ window.login = (username, password) => {
       console.log(`%c✗ ${errorText(result)}`, ERROR);
       return;
     }
-    console.log('%c✓ Willkommen!', `${GOLD};font-size:16px`);
+    console.log('%c✓ Willkommen!', BANNER);
     hintAtEffects();
   });
   return '🔑';
@@ -93,7 +94,7 @@ console.log(`%c${DIAMOND}%c${RINGS}`, 'color:#fffaf0;font-family:monospace;line-
 console.log('%cLena & Alexander', `${GOLD};font-family:Georgia,serif;font-size:28px;font-style:italic`);
 console.log(
   '%cNa, F12 gedrückt? 👀 Dann seid ihr hier genau richtig.\n\n%c  hochzeit()                      %calles Wichtige als Tabelle\n%c  countdown()                     %cwie lange noch?\n%c  login("benutzer", "passwort")   %cnur für geladene Gäste ✨',
-  'font-size:14px', GOLD, MUTED, GOLD, MUTED, GOLD, MUTED,
+  'font-size:16px;font-weight:bold', `${GOLD};font-size:14px`, `${MUTED};font-size:14px`, `${GOLD};font-size:14px`, `${MUTED};font-size:14px`, `${GOLD};font-size:14px`, `${MUTED};font-size:14px`,
 );
 
 api('rsvp').then((result) => result.ok && hintAtEffects());
