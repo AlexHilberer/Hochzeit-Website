@@ -143,6 +143,8 @@ Bias: caution over speed. For trivial tasks, use judgment.
 - Venues (rsvp.html, after login): OSM iframes (no consent banner needed) + Google Maps route links; CSP allows `frame-src https://www.openstreetmap.org`.
 - Guests add their own people (Vorname, Nachname, Zusage, Essen alles/vegetarisch, Allergien, max 10); admins only create the invitation login. Invitations carry `createdAt`, `updatedAt` (any change) and `respondedAt`; older records may lack `updatedAt`.
 - Preview pages visually: serve a copy of `src/` on localhost and use `firefox --headless --screenshot` (snap Firefox cannot write to /tmp).
+- SWA in `westeurope` rejects new subscriptions ("not accepting new customers"); the deployed subscription sets `static_web_app_location = "eastus2"` in tfvars (API runs in the US, Cosmos data stays in Germany).
+- azurerm auto-registers resource providers and hangs while `Microsoft.Automation` is stuck "Registering": run terraform with `ARM_RESOURCE_PROVIDER_REGISTRATIONS=none` (DocumentDB, Web, Consumption are registered).
 - Terraform state is local (`infra/terraform.tfstate`, gitignored) and holds secrets. Back it up or move to a remote backend before handing over.
 
 ### Attempted and rejected
