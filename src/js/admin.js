@@ -135,10 +135,13 @@ function showCredentials(username, password) {
 function openInvitationDialog(invitation = null) {
   editingId = invitation?.id ?? null;
   document.getElementById('invitation-dialog-title').textContent = invitation ? 'Einladung bearbeiten' : 'Neue Einladung';
-  document.getElementById('username-field').hidden = Boolean(invitation);
   document.getElementById('invitation-error').textContent = '';
+  document.getElementById('credentials-hint').textContent = invitation
+    ? 'Passwort leer lassen, um das bisherige zu behalten.'
+    : 'Leer lassen, um Benutzername und Passwort automatisch zu erzeugen.';
   invitationForm.displayName.value = invitation?.displayName ?? '';
-  invitationForm.username.value = '';
+  invitationForm.username.value = invitation?.username ?? '';
+  invitationForm.password.value = '';
   invitationDialog.showModal();
 }
 
@@ -158,10 +161,14 @@ async function removeInvitation(invitation) {
 
 invitationForm.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const body = { displayName: invitationForm.displayName.value };
+  const body = {
+    displayName: invitationForm.displayName.value,
+    username: invitationForm.username.value,
+    password: invitationForm.password.value,
+  };
   const result = editingId
     ? await api(`manage/invitations/${editingId}`, { method: 'PUT', body })
-    : await api('manage/invitations', { method: 'POST', body: { ...body, username: invitationForm.username.value } });
+    : await api('manage/invitations', { method: 'POST', body });
   if (!result.ok) {
     document.getElementById('invitation-error').textContent = errorText(result);
     return;

@@ -95,9 +95,13 @@
       <label>Name der Einladung
         <input type="text" name="displayName" placeholder="Familie Müller" maxlength="100" required>
       </label>
-      <label id="username-field">Benutzername (optional, sonst automatisch)
-        <input type="text" name="username" autocapitalize="none" maxlength="40">
+      <label>Benutzername
+        <input type="text" name="username" autocapitalize="none" autocomplete="off" maxlength="40">
       </label>
+      <label>Passwort
+        <input type="text" name="password" autocapitalize="none" autocomplete="off" minlength="6" maxlength="100">
+      </label>
+      <p class="muted" id="credentials-hint"></p>
       <p class="error" id="invitation-error" role="alert"></p>
       <div class="actions">
         <button type="submit" value="save">Speichern</button>

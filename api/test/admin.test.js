@@ -53,6 +53,45 @@ test('create validates input', async () => {
   assert.equal((await admin.create({ cookies, body: { displayName: 'X', username: '!!!' } })).status, 400);
 });
 
+test('create accepts a chosen username and password', async () => {
+  const { admin, guest, cookies } = await setup();
+  const response = await admin.create({ cookies, body: { displayName: 'Oma', username: 'Oma Erna', password: 'kuchen123' } });
+  assert.equal(response.status, 201);
+  assert.equal(response.jsonBody.invitation.username, 'oma-erna');
+  assert.equal(response.jsonBody.password, 'kuchen123');
+  assert.equal((await guest.login({ body: { username: 'oma-erna', password: 'kuchen123' } })).status, 200);
+});
+
+test('create rejects a taken username and a short password', async () => {
+  const { admin, cookies } = await setup();
+  assert.equal((await admin.create({ cookies, body: { displayName: 'X', username: 'familie-mueller' } })).status, 400);
+  assert.equal((await admin.create({ cookies, body: { displayName: 'X', password: '12345' } })).status, 400);
+});
+
+test('update changes username and password', async () => {
+  const { admin, guest, cookies } = await setup();
+  const response = await admin.update({
+    cookies, params: { id: 'inv-1' }, body: { displayName: 'Familie Müller', username: 'muellers', password: 'neues-pw' },
+  });
+  assert.equal(response.status, 200);
+  assert.equal(response.jsonBody.invitation.username, 'muellers');
+  assert.equal(response.jsonBody.password, 'neues-pw');
+  assert.equal((await guest.login({ body: { username: 'familie-mueller', password: 'guest-pass' } })).status, 401);
+  assert.equal((await guest.login({ body: { username: 'muellers', password: 'neues-pw' } })).status, 200);
+});
+
+test('update without password keeps the old one and allows the own username', async () => {
+  const { admin, guest, store, cookies } = await setup();
+  await store.create({ ...(await sampleInvitation()), id: 'inv-2', username: 'andere' });
+  const body = { displayName: 'Familie Müller', username: 'familie-mueller', password: '' };
+  const response = await admin.update({ cookies, params: { id: 'inv-1' }, body });
+  assert.equal(response.status, 200);
+  assert.equal(response.jsonBody.password, undefined);
+  assert.equal((await guest.login({ body: { username: 'familie-mueller', password: 'guest-pass' } })).status, 200);
+  const taken = await admin.update({ cookies, params: { id: 'inv-1' }, body: { ...body, username: 'andere' } });
+  assert.equal(taken.status, 400);
+});
+
 test('update renames and keeps the answers', async () => {
   const { admin, store, cookies } = await setup();
   store.items.get('inv-1').guests = [{ firstName: 'Anna', lastName: 'M', diet: 'alles', allergies: '' }];
