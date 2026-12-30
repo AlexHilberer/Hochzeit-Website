@@ -159,7 +159,7 @@ Bias: caution over speed. For trivial tasks, use judgment.
 
 ### Workarounds
 
-- None.
+- Vine layers (`body::before/after`) carry a constant `rotate: 0.01deg`: browsers snap slow pure-translation animations to whole pixels, which made the vines step visibly.
 
 ---
 

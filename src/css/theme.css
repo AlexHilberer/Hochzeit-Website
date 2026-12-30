@@ -53,7 +53,9 @@ a { color: var(--gold); }
 .decor-bottom-right { right: 0; bottom: 0; transform-origin: 100% 100%; transform: translate(-100%, -100%) rotate(180deg); }
 
 /* Corners and vines share one wind timeline so the garland moves as one piece; corners also bend a little. */
-.decor, body::before, body::after { will-change: translate, rotate; }
+.decor, body::before, body::after { will-change: transform, translate, rotate; }
+/* Workaround: browsers snap pure translations to whole pixels; a tiny rotation keeps the slow drift smooth. See CLAUDE.md#pitfalls */
+body::before, body::after { rotate: 0.01deg; }
 body::before, body::after { animation: drift 7s ease-in-out infinite alternate, flutter 2.3s ease-in-out infinite alternate; }
 .decor-top-left, .decor-top-right {
   animation: drift 7s ease-in-out infinite alternate, flutter 2.3s ease-in-out infinite alternate,
