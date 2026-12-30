@@ -70,6 +70,18 @@ a { color: var(--gold); }
 @keyframes leaf-bob { from { translate: 0 -20px; } to { translate: 0 20px; } }
 @keyframes leaf-tumble { from { rotate: 1 0.6 0.2 0deg; } to { rotate: 1 0.6 0.2 360deg; } }
 
+/* Console easter egg (fireworks.js): night sky over the wood plus fireworks above everything. */
+.fireworks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+.nacht body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse at 50% 15%, rgba(40, 44, 90, 0.35), rgba(6, 8, 28, 0.75));
+}
+.nacht .hero h1 { text-shadow: 0 0 24px rgba(243, 217, 164, 0.7), 0 2px 8px rgba(0, 0, 0, 0.5); }
+
 
 /* Continuous watercolor vine framing every page edge. */
 body::before {
