@@ -63,9 +63,10 @@ function render({ invitation, isLocked }) {
 async function load() {
   const result = await api('rsvp');
   if (result.status === 401) {
-    window.location.href = '/';
+    window.location.replace('/');
     return;
   }
+  document.documentElement.classList.remove('is-checking');
   if (!result.ok) {
     errorElement.textContent = errorText(result);
     card.hidden = false;

@@ -18,6 +18,8 @@
 
 /* Body clips the swaying decor itself, so animations never change the page size. */
 html { overflow-x: hidden; }
+/* The Anmeldung page stays invisible until the API confirms the guest session. */
+.is-checking body { visibility: hidden; }
 
 body {
   position: relative;
