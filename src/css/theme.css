@@ -52,46 +52,31 @@ a { color: var(--gold); }
 .decor-bottom-left { left: 0; bottom: 0; transform-origin: 0 100%; transform: translateY(-100%) scaleY(-1); }
 .decor-bottom-right { right: 0; bottom: 0; transform-origin: 100% 100%; transform: translate(-100%, -100%) rotate(180deg); }
 
-/* Corners and vines share one wind timeline so the garland moves as one piece; corners also bend a little. */
-.decor, body::before, body::after { will-change: transform, translate, rotate; }
-/* Workaround: browsers snap pure translations to whole pixels; a tiny rotation keeps the slow drift smooth. See CLAUDE.md#pitfalls */
-body::before, body::after { rotate: 0.01deg; }
-body::before, body::after { animation: drift 7s ease-in-out infinite alternate, flutter 2.3s ease-in-out infinite alternate; }
-.decor-top-left, .decor-top-right {
-  animation: drift 7s ease-in-out infinite alternate, flutter 2.3s ease-in-out infinite alternate,
-    hang 7s ease-in-out infinite alternate, hang-flutter 2.3s ease-in-out infinite alternate;
-}
-.decor-bottom-left, .decor-bottom-right {
-  animation: drift 7s ease-in-out infinite alternate, flutter 2.3s ease-in-out infinite alternate,
-    stand 7s ease-in-out infinite alternate, stand-flutter 2.3s ease-in-out infinite alternate;
-}
-.decor, body::before, body::after { animation-composition: replace, add, replace, add; }
-@keyframes drift { from { translate: -1px 0; } to { translate: 5px 0; } }
-@keyframes flutter { from { translate: -1px 0; } to { translate: 1px 0; } }
-@keyframes hang { from { rotate: 0.3deg; } to { rotate: -1.6deg; } }
+/* Corners and vines rotate on one wind timeline around where they hang, so the garland moves as one piece. */
+.decor, .vine { will-change: transform; }
+.decor-top-left, .decor-top-right { animation: hang 7s ease-in-out infinite alternate, hang-flutter 2.3s ease-in-out infinite alternate; }
+.decor-bottom-left, .decor-bottom-right { animation: stand 7s ease-in-out infinite alternate, stand-flutter 2.3s ease-in-out infinite alternate; }
+.vine-left, .vine-right { animation: vine-hang 7s ease-in-out infinite alternate, vine-hang-flutter 2.3s ease-in-out infinite alternate; }
+.vine-top, .vine-bottom { animation: vine-flutter 2.3s ease-in-out infinite alternate; }
+.decor, .vine { animation-composition: replace, add; }
+@keyframes hang { from { rotate: 0.3deg; } to { rotate: -1.8deg; } }
 @keyframes hang-flutter { from { rotate: 0.3deg; } to { rotate: -0.3deg; } }
-@keyframes stand { from { rotate: -0.3deg; } to { rotate: 1.6deg; } }
+@keyframes stand { from { rotate: -0.3deg; } to { rotate: 1.8deg; } }
 @keyframes stand-flutter { from { rotate: -0.3deg; } to { rotate: 0.3deg; } }
+/* Vine angles never reach 0: near-zero rotations get pixel-snapped like plain translations. */
+@keyframes vine-hang { from { rotate: -0.06deg; } to { rotate: -0.26deg; } }
+@keyframes vine-hang-flutter { from { rotate: 0.03deg; } to { rotate: -0.03deg; } }
+@keyframes vine-flutter { from { rotate: -0.05deg; } to { rotate: -0.2deg; } }
 
 
-/* Continuous watercolor vine framing every page edge: sides in ::before, top and bottom in ::after. */
-body::before, body::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-}
-body::before {
-  background:
-    url('/images/vine-vertical.svg') left top / 100px 480px repeat-y,
-    url('/images/vine-vertical.svg') right top / 100px 480px repeat-y;
-}
-body::after {
-  background:
-    url('/images/vine-horizontal.svg') left top / 480px 100px repeat-x,
-    url('/images/vine-horizontal.svg') left bottom / 480px 100px repeat-x;
-}
+/* Continuous watercolor vine framing every page edge. */
+.vine { position: absolute; pointer-events: none; z-index: 0; }
+.vine-left, .vine-right { top: 0; bottom: 0; width: 100px; background: url('/images/vine-vertical.svg') left top / 100px 480px repeat-y; }
+.vine-left { left: 0; transform-origin: 0 0; }
+.vine-right { right: 0; transform-origin: 100% 0; }
+.vine-top, .vine-bottom { left: 0; right: 0; height: 100px; background: url('/images/vine-horizontal.svg') left top / 480px 100px repeat-x; }
+.vine-top { top: 0; }
+.vine-bottom { bottom: 0; }
 
 .hero, main, footer { position: relative; z-index: 1; }
 
@@ -113,7 +98,7 @@ body::after {
 .hero h1 { font-size: clamp(3.4rem, 12vw, 6.2rem); line-height: 1.2; margin-bottom: 1rem; }
 .hero .rings { width: 90px; margin: 0 auto 1.25rem; display: block; }
 @media (prefers-reduced-motion: reduce) {
-  .decor, body::before, body::after { animation: none; }
+  .decor, .vine { animation: none; }
 }
 .hero .date { font-family: var(--font-heading); font-size: 1.7rem; font-weight: 600; margin: 0 0 0.4rem; }
 .hero .place { margin: 0; color: var(--cream-soft); }
@@ -215,12 +200,8 @@ footer { text-align: center; padding: 0 16px 6rem; }
 footer img { width: 54px; }
 
 @media (max-width: 760px) {
-  body::before { background: none; }
-  body::after {
-    background:
-      url('/images/vine-horizontal.svg') left top / 288px 60px repeat-x,
-      url('/images/vine-horizontal.svg') left bottom / 288px 60px repeat-x;
-  }
+  .vine-left, .vine-right { display: none; }
+  .vine-top, .vine-bottom { height: 60px; background-size: 288px 60px; }
   .venues { width: auto; margin-inline: 0; }
   .venue iframe { height: 300px; }
 }
