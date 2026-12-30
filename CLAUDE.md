@@ -140,7 +140,7 @@ Bias: caution over speed. For trivial tasks, use judgment.
 - Azure Functions reserves the route prefix `admin`; admin API routes live under `/api/manage/*`.
 - Only one Cosmos DB free-tier account per subscription; free tier can only be set at creation.
 - `wood.svg` is not horizontally seamless: keep `background-size: max(1800px, 100%) auto` so it never repeats sideways (visible seam on wide screens).
-- Venues (rsvp.html, after login): OSM iframes (no consent banner needed) + Google Maps route links; CSP allows `frame-src https://www.openstreetmap.org`.
+- Venues (rsvp.html, after login): keyless Google Maps iframes (`output=embed`, no consent banner by user choice: family-only site) + route links; CSP allows `frame-src https://www.google.com`.
 - Guests add only the people who attend (Vorname, Nachname, Essen alles/vegetarisch, Allergien, max 10; no Zusage field); admins only create the invitation login. Invitations carry `createdAt`, `updatedAt` (any change) and `respondedAt`; older records may lack `updatedAt`.
 - Preview pages visually: serve a copy of `src/` on localhost and use `firefox --headless --screenshot` (snap Firefox cannot write to /tmp).
 - SWA in `westeurope` rejects new subscriptions ("not accepting new customers"); the deployed subscription sets `static_web_app_location = "eastus2"` in tfvars (API runs in the US, Cosmos data stays in Germany).
