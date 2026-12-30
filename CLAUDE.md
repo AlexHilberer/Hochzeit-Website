@@ -140,7 +140,7 @@ Bias: caution over speed. For trivial tasks, use judgment.
 
 - Azure Functions reserves the route prefix `admin`; admin API routes live under `/api/manage/*`.
 - Only one Cosmos DB free-tier account per subscription; free tier can only be set at creation.
-- Wind animation: corner flowers sway (`wind-hang`/`wind-stand`, one animation per element) and `js/leaves.js` adds drifting leaves/petals (home + Anmeldung). Vines stay static: slow pure translations get pixel-snapped and looked jerky in every variant tried. `body { overflow: clip }` keeps swaying decor from changing the page size, so `overflow-x: hidden` lives on `html`.
+- Wind animation: corner flowers sway (`wind-hang`/`wind-stand`, one animation per element) and `js/leaves.js` adds drifting leaves/petals (home + Anmeldung). Phones (≤760px) show only the bottom vine. Vines stay static: slow pure translations get pixel-snapped and looked jerky in every variant tried. `body { overflow: clip }` keeps swaying decor from changing the page size, so `overflow-x: hidden` lives on `html`.
 - `wood.svg` is not horizontally seamless: keep `background-size: max(1800px, 100%) auto` so it never repeats sideways (visible seam on wide screens).
 - URLs omit `.html` (`trailingSlash: "never"` in `staticwebapp.config.json`): link to `/anmeldung`, not `/anmeldung.html`.
 - `/anmeldung` is only hidden client-side (`html.is-checking` until `GET /api/rsvp` succeeds, else `location.replace('/')`); SWA routes cannot check our session cookie, so its HTML (venues) stays publicly fetchable.

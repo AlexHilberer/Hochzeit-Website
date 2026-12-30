@@ -244,11 +244,7 @@ footer img { width: 54px; }
 }
 
 @media (max-width: 760px) {
-  body::before {
-    background:
-      url('/images/vine-horizontal.webp') left top / 288px 60px repeat-x,
-      url('/images/vine-horizontal.webp') left bottom / 288px 60px repeat-x;
-  }
+  body::before { background: url('/images/vine-horizontal.webp') left bottom / 288px 60px repeat-x; }
   .venues { width: auto; margin-inline: 0; }
   .venue iframe { height: 300px; }
 }
