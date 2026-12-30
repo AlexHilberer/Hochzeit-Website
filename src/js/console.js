@@ -53,6 +53,8 @@ window.countdown = () => {
   return Date.now() >= WEDDING ? 'Heute ist der Tag! 🥂' : '⏳';
 };
 
+const hintAtEffects = () => console.log('%cWas wäre eine Hochzeit ohne Feuerwerk … oder ohne Party? 🥂', `${MUTED};font-style:italic`);
+
 window.login = (username, password) => {
   if (!username || !password) {
     console.log('%clogin("benutzername", "passwort")', MUTED);
@@ -64,7 +66,7 @@ window.login = (username, password) => {
       return;
     }
     console.log('%c✓ Willkommen!', `${GOLD};font-size:16px`);
-    console.log('%cWas wäre eine Hochzeit ohne Feuerwerk … oder ohne Party? 🥂', `${MUTED};font-style:italic`);
+    hintAtEffects();
   });
   return '🔑';
 };
@@ -93,3 +95,5 @@ console.log(
   '%cNa, F12 gedrückt? 👀 Dann seid ihr hier genau richtig.\n\n%c  hochzeit()                      %calles Wichtige als Tabelle\n%c  countdown()                     %cwie lange noch?\n%c  login("benutzer", "passwort")   %cnur für geladene Gäste ✨',
   'font-size:14px', GOLD, MUTED, GOLD, MUTED, GOLD, MUTED,
 );
+
+api('rsvp').then((result) => result.ok && hintAtEffects());
