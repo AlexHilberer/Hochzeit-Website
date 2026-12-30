@@ -1,9 +1,9 @@
 // Session-only fireworks over a night sky, started from the console easter egg.
+import { createOverlayCanvas } from './canvas.js';
+
 const COLORS = ['#f3d9a4', '#d2b072', '#f6d3cc', '#e29a90', '#fffaf0'];
 const GRAVITY = 0.045;
-let canvas = null;
-let frame = 0;
-let resize = null;
+let isRunning = false;
 
 const random = (min, max) => min + Math.random() * (max - min);
 
@@ -29,19 +29,10 @@ function draw(context, x, y, radius, color, alpha) {
 }
 
 export function startFireworks() {
-  if (canvas) return;
+  if (isRunning) return;
+  isRunning = true;
   document.documentElement.classList.add('nacht');
-  canvas = document.createElement('canvas');
-  canvas.className = 'fireworks';
-  document.body.append(canvas);
-  const context = canvas.getContext('2d');
-  resize = () => {
-    canvas.width = innerWidth * devicePixelRatio;
-    canvas.height = innerHeight * devicePixelRatio;
-    context.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-  };
-  resize();
-  addEventListener('resize', resize);
+  const context = createOverlayCanvas();
 
   const rockets = [];
   let particles = [];
@@ -72,16 +63,8 @@ export function startFireworks() {
       draw(context, particle.x, particle.y, 2.6 * particle.life + 0.6, particle.color, Math.max(0, particle.life));
     }
     particles = particles.filter((particle) => particle.life > 0);
-    frame = requestAnimationFrame(tick);
+    requestAnimationFrame(tick);
   };
-  frame = requestAnimationFrame(tick);
+  requestAnimationFrame(tick);
 }
 
-export function stopFireworks() {
-  if (!canvas) return;
-  cancelAnimationFrame(frame);
-  removeEventListener('resize', resize);
-  canvas.remove();
-  canvas = null;
-  document.documentElement.classList.remove('nacht');
-}

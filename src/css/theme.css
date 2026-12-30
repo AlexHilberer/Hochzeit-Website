@@ -70,8 +70,8 @@ a { color: var(--gold); }
 @keyframes leaf-bob { from { translate: 0 -20px; } to { translate: 0 20px; } }
 @keyframes leaf-tumble { from { rotate: 1 0.6 0.2 0deg; } to { rotate: 1 0.6 0.2 360deg; } }
 
-/* Console easter egg (fireworks.js): night sky over the wood plus fireworks above everything. */
-.fireworks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+/* Console easter eggs (fireworks.js, party.js): drawn on a canvas above everything. */
+.effect-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
 .nacht body::after {
   content: '';
   position: fixed;
@@ -81,6 +81,24 @@ a { color: var(--gold); }
   background: radial-gradient(ellipse at 50% 15%, rgba(40, 44, 90, 0.35), rgba(6, 8, 28, 0.75));
 }
 .nacht .hero h1 { text-shadow: 0 0 24px rgba(243, 217, 164, 0.7), 0 2px 8px rgba(0, 0, 0, 0.5); }
+.disco {
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.35;
+  mix-blend-mode: screen;
+  background: conic-gradient(transparent 0 9%, #e29a90 12%, transparent 15% 34%, #d2b072 37%, transparent 40% 59%,
+    #9db3a0 62%, transparent 65% 84%, #c98e9c 87%, transparent 90%);
+  will-change: transform;
+  animation: disco-spin 9s linear infinite;
+}
+@keyframes disco-spin { to { rotate: 360deg; } }
+.party .hero h1 { animation: party-glow 0.9s ease-in-out infinite alternate; }
+@keyframes party-glow {
+  from { text-shadow: 0 0 14px rgba(226, 154, 144, 0.85), 0 2px 8px rgba(0, 0, 0, 0.5); }
+  to { text-shadow: 0 0 30px rgba(210, 176, 114, 0.95), 0 2px 8px rgba(0, 0, 0, 0.5); }
+}
 
 
 /* Continuous watercolor vine framing every page edge. */
