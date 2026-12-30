@@ -69,3 +69,9 @@ variable "tags" {
   type    = map(string)
   default = { project = "rsvp", environment = "test" }
 }
+
+variable "custom_domain" {
+  description = "Apex domain served by the Static Web App together with its www subdomain; empty to skip."
+  type        = string
+  default     = ""
+}

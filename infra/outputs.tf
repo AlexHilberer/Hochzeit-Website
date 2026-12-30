@@ -29,3 +29,9 @@ output "admin_password_hash" {
   value     = var.admin_password_hash
   sensitive = true
 }
+
+output "apex_validation_token" {
+  description = "Value for the TXT record on the apex domain."
+  value       = one(azurerm_static_web_app_custom_domain.apex[*].validation_token)
+  sensitive   = true
+}

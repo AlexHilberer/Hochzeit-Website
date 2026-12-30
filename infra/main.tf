@@ -75,6 +75,20 @@ resource "azurerm_static_web_app" "main" {
   }, var.rsvp_deadline == "" ? {} : { RSVP_DEADLINE = var.rsvp_deadline })
 }
 
+resource "azurerm_static_web_app_custom_domain" "www" {
+  count             = var.custom_domain == "" ? 0 : 1
+  static_web_app_id = azurerm_static_web_app.main.id
+  domain_name       = "www.${var.custom_domain}"
+  validation_type   = "cname-delegation"
+}
+
+resource "azurerm_static_web_app_custom_domain" "apex" {
+  count             = var.custom_domain == "" ? 0 : 1
+  static_web_app_id = azurerm_static_web_app.main.id
+  domain_name       = var.custom_domain
+  validation_type   = "dns-txt-token"
+}
+
 resource "azurerm_consumption_budget_resource_group" "main" {
   name              = "budget-${local.name}"
   resource_group_id = azurerm_resource_group.main.id

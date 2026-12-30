@@ -149,6 +149,7 @@ Bias: caution over speed. For trivial tasks, use judgment.
 - SWA in `westeurope` rejects new subscriptions ("not accepting new customers"); the deployed subscription sets `static_web_app_location = "eastus2"` in tfvars (API runs in the US, Cosmos data stays in Germany).
 - API latency: functions run in East US 2, Cosmos in Germany (~0.4 s per DB call) and Free-plan functions cold-start after idle; the home page calls `GET /api/warm-up` on load to hide the cold start.
 - azurerm auto-registers resource providers and hangs while `Microsoft.Automation` is stuck "Registering": run terraform with `ARM_RESOURCE_PROVIDER_REGISTRATIONS=none` (DocumentDB, Web, Consumption are registered).
+- Custom domain `lena-und-alexander.de` (Strato DNS): A `@` → SWA `stableInboundIP` 20.22.31.128 (no AAAA, SWA has no IPv6), CNAME `www` → default host, TXT `@` → `terraform output -raw apex_validation_token`. Set via `custom_domain` in tfvars.
 - Terraform state is local (`infra/terraform.tfstate`, gitignored) and holds secrets. Back it up or move to a remote backend before handing over.
 
 ### Attempted and rejected
