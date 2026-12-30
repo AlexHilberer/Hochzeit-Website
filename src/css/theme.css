@@ -102,7 +102,7 @@ main { max-width: 720px; margin: 0 auto; padding: 0 16px 4rem; }
 .divider::after { background: linear-gradient(90deg, var(--gold), transparent); }
 .divider img { width: 46px; }
 
-.venues { --venues-width: min(1200px, 100vw - 240px); display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem;
+.venues { --venues-width: min(1200px, 100vw - 240px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 2.5rem;
   width: var(--venues-width); margin-inline: calc((100% - var(--venues-width)) / 2); }
 .venue { text-align: center; display: flex; flex-direction: column; align-items: center; }
 .venue iframe, .venue address { align-self: stretch; }
@@ -187,7 +187,7 @@ footer img { width: 54px; }
       url('/images/vine-horizontal.svg') left bottom / 288px 60px repeat-x;
   }
   .venues { width: auto; margin-inline: 0; }
-  .venue iframe { height: 320px; }
+  .venue iframe { height: 300px; }
 }
 
 @media (max-width: 520px) {
