@@ -54,7 +54,7 @@ window.countdown = () => {
   return Date.now() >= WEDDING ? 'Heute ist der Tag! 🥂' : '⏳';
 };
 
-const hintAtEffects = () => console.log('%c🥂 Was wäre eine Hochzeit ohne Feuerwerk … oder ohne Party?', BANNER);
+const hintAtEffects = () => console.log('%c🥂 Was wäre eine Hochzeit ohne feuerwerk() … oder ohne party()?', BANNER);
 
 window.login = (username, password) => {
   if (!username || !password) {
