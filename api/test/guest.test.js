@@ -15,8 +15,8 @@ async function loggedIn(handlers) {
   return cookiesFrom(response);
 }
 
-const anna = { firstName: ' Anna ', lastName: 'Müller', attending: true, diet: 'vegetarisch', allergies: ' Nüsse ' };
-const tom = { firstName: 'Tom', lastName: 'Müller', attending: false, diet: 'vegetarisch', allergies: 'ignored' };
+const anna = { firstName: ' Anna ', lastName: 'Müller', diet: 'vegetarisch', allergies: ' Nüsse ' };
+const tom = { firstName: 'Tom', lastName: 'Müller', diet: 'alles' };
 const validAnswers = { guests: [anna, tom] };
 
 test('login rejects a wrong password', async () => {
@@ -46,8 +46,8 @@ test('putRsvp saves normalized answers', async () => {
   const response = await handlers.putRsvp({ cookies: await loggedIn(handlers), body: validAnswers });
   assert.equal(response.status, 200);
   const saved = store.items.get('inv-1');
-  assert.deepEqual(saved.guests[0], { firstName: 'Anna', lastName: 'Müller', attending: true, diet: 'vegetarisch', allergies: 'Nüsse' });
-  assert.deepEqual(saved.guests[1], { firstName: 'Tom', lastName: 'Müller', attending: false, diet: null, allergies: '' });
+  assert.deepEqual(saved.guests[0], { firstName: 'Anna', lastName: 'Müller', diet: 'vegetarisch', allergies: 'Nüsse' });
+  assert.deepEqual(saved.guests[1], { firstName: 'Tom', lastName: 'Müller', diet: 'alles', allergies: '' });
   assert.ok(saved.respondedAt);
   assert.equal(saved.updatedAt, saved.respondedAt);
 });
@@ -61,7 +61,7 @@ test('putRsvp rejects invalid answers', async () => {
     { guests: Array(11).fill(tom) },
     { guests: [{ ...anna, firstName: ' ' }] },
     { guests: [{ ...anna, lastName: undefined }] },
-    { guests: [{ ...anna, attending: 'yes' }] },
+    { guests: [{ ...anna, diet: undefined }] },
     { guests: [{ ...anna, diet: 'fleisch' }] },
     { guests: [{ ...anna, diet: 'vegan' }] },
     { guests: [{ ...anna, allergies: 'x'.repeat(301) }] },

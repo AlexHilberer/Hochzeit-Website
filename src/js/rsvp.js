@@ -19,45 +19,32 @@ function updateCards() {
   addButton.hidden = cards.length >= MAX_PEOPLE;
 }
 
-function addPerson(person = { firstName: '', lastName: '', attending: null, diet: null, allergies: '' }) {
+function addPerson(person = { firstName: '', lastName: '', diet: null, allergies: '' }) {
   const element = template.content.firstElementChild.cloneNode(true);
   const cardId = nextCardId++;
   element.querySelector('[name="firstName"]').value = person.firstName;
   element.querySelector('[name="lastName"]').value = person.lastName;
   element.querySelector('[name="allergies"]').value = person.allergies;
-  for (const field of ['attending', 'diet']) {
-    for (const input of element.querySelectorAll(`[data-field="${field}"] input`)) {
-      input.name = `${field}-${cardId}`;
-      input.checked = input.value === String(person[field]);
-    }
+  for (const input of element.querySelectorAll('[data-field="diet"] input')) {
+    input.name = `diet-${cardId}`;
+    input.checked = input.value === person.diet;
   }
-  const updateVisibility = () => {
-    const isAttending = element.querySelector('[data-field="attending"] input:checked')?.value === 'true';
-    element.querySelector('[data-field="diet"]').hidden = !isAttending;
-    element.querySelector('[data-field="allergies"]').hidden = !isAttending;
-  };
-  element.addEventListener('change', updateVisibility);
   element.querySelector('[data-remove]').addEventListener('click', () => {
     element.remove();
     updateCards();
   });
-  updateVisibility();
   peopleContainer.append(element);
   updateCards();
 }
 
 function readAnswers() {
   return {
-    guests: [...peopleContainer.children].map((element) => {
-      const attending = element.querySelector('[data-field="attending"] input:checked')?.value;
-      return {
-        firstName: element.querySelector('[name="firstName"]').value,
-        lastName: element.querySelector('[name="lastName"]').value,
-        attending: attending === undefined ? null : attending === 'true',
-        diet: element.querySelector('[data-field="diet"] input:checked')?.value ?? null,
-        allergies: element.querySelector('[name="allergies"]').value,
-      };
-    }),
+    guests: [...peopleContainer.children].map((element) => ({
+      firstName: element.querySelector('[name="firstName"]').value,
+      lastName: element.querySelector('[name="lastName"]').value,
+      diet: element.querySelector('[data-field="diet"] input:checked')?.value ?? null,
+      allergies: element.querySelector('[name="allergies"]').value,
+    })),
   };
 }
 

@@ -55,7 +55,7 @@ test('create validates input', async () => {
 
 test('update renames and keeps the answers', async () => {
   const { admin, store, cookies } = await setup();
-  store.items.get('inv-1').guests = [{ firstName: 'Anna', lastName: 'M', attending: true, diet: 'alles', allergies: '' }];
+  store.items.get('inv-1').guests = [{ firstName: 'Anna', lastName: 'M', diet: 'alles', allergies: '' }];
   const response = await admin.update({ cookies, params: { id: 'inv-1' }, body: { displayName: 'Müllers' } });
   assert.equal(response.status, 200);
   assert.equal(store.items.get('inv-1').displayName, 'Müllers');

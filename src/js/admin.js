@@ -10,7 +10,6 @@ let editingId = null;
 let invitations = [];
 let activeFilter = 'all';
 
-const STATUS = { true: ['zugesagt', 'yes'], false: ['abgesagt', 'no'] };
 const FILTERS = {
   all: ['Alle', () => true],
   answered: ['Beantwortet', (invitation) => Boolean(invitation.respondedAt)],
@@ -44,7 +43,7 @@ function renderTiles(containerId, tiles) {
 
 function renderSummary(summary) {
   renderTiles('response-tiles', [[summary.invitations, 'Einladungen'], [summary.answered, 'Beantwortet'], [summary.open, 'Offen']]);
-  renderTiles('people-tiles', [[summary.attending, 'Zusagen'], [summary.declined, 'Absagen']]);
+  renderTiles('people-tiles', [[summary.attending, 'Zusagen']]);
   renderTiles('diet-tiles', [[summary.diets.alles, 'Alles'], [summary.diets.vegetarisch, 'Vegetarisch']]);
   const percent = summary.invitations ? Math.round((summary.answered / summary.invitations) * 100) : 0;
   document.getElementById('progress-bar').style.width = `${percent}%`;
@@ -90,10 +89,8 @@ function renderRow(invitation) {
   status.append(invitation.respondedAt ? element('span', 'Beantwortet', 'status yes') : element('span', 'Offen', 'status open'));
   const guests = element('ul');
   for (const guest of invitation.guests) {
-    const [label, className] = STATUS[guest.attending];
     const item = element('li', `${guest.firstName} ${guest.lastName}`);
-    item.append(element('span', label, `status ${className}`));
-    if (guest.diet) item.append(` · ${guest.diet}`);
+    item.append(` · ${guest.diet}`);
     guests.append(item);
   }
   if (invitation.guests.length === 0) guests.append(element('li', '–', 'muted'));

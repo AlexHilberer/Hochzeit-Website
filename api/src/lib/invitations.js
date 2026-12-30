@@ -45,20 +45,17 @@ export function applyRsvp(invitation, body, now) {
   }
   const guests = people.map((person, index) => {
     const position = index + 1;
-    const { attending, diet, allergies = '' } = person ?? {};
+    const { diet, allergies = '' } = person ?? {};
     const firstName = requiredName(person?.firstName, 'Vornamen', position);
     const lastName = requiredName(person?.lastName, 'Nachnamen', position);
     const name = `${firstName} ${lastName}`;
-    if (typeof attending !== 'boolean') {
-      throw new ValidationError(`Bitte für ${name} Zusage oder Absage wählen.`);
-    }
-    if (attending && !DIETS.includes(diet)) {
+    if (!DIETS.includes(diet)) {
       throw new ValidationError(`Bitte für ${name} eine Essensauswahl treffen.`);
     }
     if (typeof allergies !== 'string' || allergies.length > MAX_ALLERGIES_LENGTH) {
       throw new ValidationError(`Allergien von ${name} sind zu lang (max. ${MAX_ALLERGIES_LENGTH} Zeichen).`);
     }
-    return { firstName, lastName, attending, diet: attending ? diet : null, allergies: attending ? allergies.trim() : '' };
+    return { firstName, lastName, diet, allergies: allergies.trim() };
   });
   return { ...invitation, guests, respondedAt: now.toISOString(), updatedAt: now.toISOString() };
 }
@@ -75,16 +72,11 @@ export function summarize(invitations) {
     answered: invitations.length - open,
     open,
     attending: 0,
-    declined: 0,
     diets: Object.fromEntries(DIETS.map((diet) => [diet, 0])),
     allergies: [],
   };
   for (const invitation of invitations) {
     for (const guest of invitation.guests) {
-      if (!guest.attending) {
-        summary.declined++;
-        continue;
-      }
       summary.attending++;
       summary.diets[guest.diet]++;
       if (guest.allergies) {
@@ -119,7 +111,7 @@ export function toCsv(invitations) {
       invitation.username,
       guest.firstName,
       guest.lastName,
-      guest.attending ? 'ja' : 'nein',
+      'ja',
       guest.diet,
       guest.allergies,
       ...timestamps,

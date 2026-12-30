@@ -43,17 +43,18 @@ test('summarize counts people and unanswered invitations', () => {
       displayName: 'Familie X',
       respondedAt: '2026-11-01T00:00:00Z',
       guests: [
-        { firstName: 'A', lastName: 'X', attending: true, diet: 'vegetarisch', allergies: 'Nüsse' },
-        { firstName: 'B', lastName: 'X', attending: false, diet: null, allergies: '' },
+        { firstName: 'A', lastName: 'X', diet: 'vegetarisch', allergies: 'Nüsse' },
+        { firstName: 'B', lastName: 'X', diet: 'alles', allergies: '' },
       ],
     },
     { respondedAt: null, guests: [] },
   ]);
-  assert.equal(summary.attending, 1);
-  assert.equal(summary.declined, 1);
+  assert.equal(summary.attending, 2);
+  assert.equal(summary.declined, undefined);
   assert.equal(summary.open, 1);
   assert.equal(summary.answered, 1);
   assert.equal(summary.diets.vegetarisch, 1);
+  assert.equal(summary.diets.alles, 1);
   assert.deepEqual(summary.allergies, [{ name: 'A X', invitation: 'Familie X', allergies: 'Nüsse' }]);
 });
 
@@ -62,7 +63,7 @@ test('toCsv quotes separators, formats German times and lists unanswered invitat
     {
       displayName: 'Familie; Test', username: 'u',
       createdAt: '2026-11-01T10:00:00Z', respondedAt: '2026-11-02T10:00:00Z', updatedAt: '2026-11-03T16:30:00Z',
-      guests: [{ firstName: 'Anna "Ann"', lastName: 'B', attending: true, diet: 'alles', allergies: '' }],
+      guests: [{ firstName: 'Anna "Ann"', lastName: 'B', diet: 'alles', allergies: '' }],
     },
     { displayName: 'Offen', username: 'o', createdAt: '2026-07-01T10:00:00Z', respondedAt: null, guests: [] },
   ]);
