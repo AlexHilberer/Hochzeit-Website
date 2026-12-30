@@ -223,6 +223,10 @@ button.link:hover { background: none; color: var(--cream); }
 footer { text-align: center; padding: 0 16px 6rem; }
 footer img { width: 54px; }
 
+@media (max-width: 1000px) {
+  .venues { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 760px) {
   body::before {
     background:
