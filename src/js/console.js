@@ -78,12 +78,10 @@ for (const [name, [, , emoji]] of Object.entries(EFFECTS)) {
         console.log('%c🔒 Psst… nur für geladene Gäste.', ERROR);
         return;
       }
-      sessionStorage.setItem(name, 'an');
       startEffect(name);
     });
     return emoji;
   };
-  if (sessionStorage.getItem(name)) startEffect(name);
 }
 
 console.log(`%c${DIAMOND}%c${RINGS}`, 'color:#fffaf0;font-family:monospace;line-height:1.1', `${GOLD};font-family:monospace;line-height:1.1`);

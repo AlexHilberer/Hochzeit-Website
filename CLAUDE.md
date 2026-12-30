@@ -116,7 +116,7 @@ Bias: caution over speed. For trivial tasks, use judgment.
 | `src/css/theme.css` | Theme: light text directly on darkened wood, no cards (user preference); `admin.css` adds a light panel for tables |
 | `src/favicon.*`, `src/apple-touch-icon.png` | Tab/home-screen icon (gold rings on wood brown); PNG/ICO rendered from `favicon.svg` with ImageMagick (flat colours only, it ignores gradients) |
 | `src/images/` | SVG artwork: `wood.svg` (feTurbulence grain), `rings.svg`, `rings-animated.svg` (hero; SMIL because the CSP blocks inline `<style>` in SVGs), `leaf.svg`/`petal.svg` (drifting leaves); `flowers-corner.svg` + `vine-*.svg` are generated (watercolor filter) |
-| `src/js/` | One module per page (`home`, `rsvp`, `admin`) plus `api.js` fetch helper, `leaves.js` (drifting leaves) and `console.js` (developer-console easter egg: `hochzeit()`, `countdown()`, `login(user, pw)`, then `feuerwerk()`/`party()` which lazy-load `fireworks.js`/`party.js` (shared `canvas.js`); on until the tab closes via `sessionStorage`; hints stay subtle, no instructions) |
+| `src/js/` | One module per page (`home`, `rsvp`, `admin`) plus `api.js` fetch helper, `leaves.js` (drifting leaves) and `console.js` (developer-console easter egg: `hochzeit()`, `countdown()`, `login(user, pw)`, then `feuerwerk()`/`party()` which lazy-load `fireworks.js`/`party.js` (shared `canvas.js`); effects end on reload; hints stay subtle, no instructions) |
 | `api/src/functions/index.js` | Registers HTTP routes, reads app settings, adapts requests |
 | `api/src/handlers/` | Guest and admin handlers; take a `store` so tests use a fake |
 | `api/src/lib/` | Passwords (scrypt), signed session cookies, invitation validation/summary/CSV, Cosmos store |

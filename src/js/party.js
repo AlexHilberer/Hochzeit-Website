@@ -1,4 +1,4 @@
-// Session-only party mode: disco lights and tumbling confetti, started from the console easter egg.
+// Party mode until the page reloads: disco lights and tumbling confetti, started from the console easter egg.
 import { createOverlayCanvas } from './canvas.js';
 
 const COLORS = ['#d2b072', '#f3d9a4', '#f6d3cc', '#e29a90', '#c98e9c', '#9db3a0', '#fffaf0'];

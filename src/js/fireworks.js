@@ -1,4 +1,4 @@
-// Session-only fireworks over a night sky, started from the console easter egg.
+// Fireworks over a night sky until the page reloads, started from the console easter egg.
 import { createOverlayCanvas } from './canvas.js';
 
 const COLORS = ['#f3d9a4', '#d2b072', '#f6d3cc', '#e29a90', '#fffaf0'];
