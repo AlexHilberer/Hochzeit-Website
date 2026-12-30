@@ -16,11 +16,14 @@
 
 * { box-sizing: border-box; }
 
+/* Body clips the swaying decor itself, so animations never change the page size. */
+html { overflow-x: hidden; }
+
 body {
   position: relative;
   margin: 0;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow: clip;
   font-family: var(--font-body);
   font-size: 1.08rem;
   line-height: 1.65;
@@ -40,17 +43,29 @@ a { color: var(--gold); }
   position: absolute;
   width: clamp(170px, 30vw, 400px);
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
 }
-.decor { animation: wind 6s ease-in-out infinite; }
 /* Each corner flips around its own screen corner so the sway pivots there. */
 .decor-top-left { left: 0; top: 0; transform-origin: 0 0; }
-.decor-top-right { right: 0; top: 0; transform-origin: 100% 0; transform: translateX(-100%) scaleX(-1); animation-duration: 6.8s; animation-delay: -2s; }
-.decor-bottom-left { left: 0; bottom: 0; transform-origin: 0 100%; transform: translateY(-100%) scaleY(-1); animation-duration: 7.4s; animation-delay: -4s; }
-.decor-bottom-right { right: 0; bottom: 0; transform-origin: 100% 100%; transform: translate(-100%, -100%) rotate(180deg); animation-duration: 6.4s; animation-delay: -1s; }
-/* Uneven steps read as gusts rather than a metronome. */
-@keyframes wind {
+.decor-top-right { right: 0; top: 0; transform-origin: 100% 0; transform: translateX(-100%) scaleX(-1); }
+.decor-bottom-left { left: 0; bottom: 0; transform-origin: 0 100%; transform: translateY(-100%) scaleY(-1); }
+.decor-bottom-right { right: 0; bottom: 0; transform-origin: 100% 100%; transform: translate(-100%, -100%) rotate(180deg); }
+
+/* One left-to-right wind field: same gusts everywhere, arriving 0.6 s later on the right. */
+.decor-top-left, .decor-top-right { animation: gust-hang 7s ease-in-out infinite; }
+.decor-bottom-left, .decor-bottom-right { animation: gust-stand 7s ease-in-out infinite; }
+.decor-top-left, .decor-bottom-left { animation-delay: -0.6s; }
+body::before, body::after { animation: gust-drift 7s ease-in-out -0.3s infinite; }
+@keyframes gust-hang {
+  0%, 100% { rotate: 0deg; }
+  18% { rotate: -2.4deg; }
+  30% { rotate: -1deg; }
+  52% { rotate: -3deg; }
+  70% { rotate: -0.6deg; }
+  84% { rotate: -1.8deg; }
+}
+@keyframes gust-stand {
   0%, 100% { rotate: 0deg; }
   18% { rotate: 2.4deg; }
   30% { rotate: 1deg; }
@@ -58,19 +73,32 @@ a { color: var(--gold); }
   70% { rotate: 0.6deg; }
   84% { rotate: 1.8deg; }
 }
+@keyframes gust-drift {
+  0%, 100% { translate: 0 0; }
+  18% { translate: 3px 0; }
+  30% { translate: 1.2px 0; }
+  52% { translate: 4px 0; }
+  70% { translate: 0.8px 0; }
+  84% { translate: 2.2px 0; }
+}
 
-/* Continuous watercolor vine framing every page edge. */
-body::before {
+/* Continuous watercolor vine framing every page edge: sides in ::before, top and bottom in ::after. */
+body::before, body::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
+}
+body::before {
   background:
-    url('/images/vine-horizontal.svg') left top / 480px 100px repeat-x,
-    url('/images/vine-horizontal.svg') left bottom / 480px 100px repeat-x,
     url('/images/vine-vertical.svg') left top / 100px 480px repeat-y,
     url('/images/vine-vertical.svg') right top / 100px 480px repeat-y;
+}
+body::after {
+  background:
+    url('/images/vine-horizontal.svg') left top / 480px 100px repeat-x,
+    url('/images/vine-horizontal.svg') left bottom / 480px 100px repeat-x;
 }
 
 .hero, main, footer { position: relative; z-index: 1; }
@@ -93,7 +121,7 @@ body::before {
 .hero h1 { font-size: clamp(3.4rem, 12vw, 6.2rem); line-height: 1.2; margin-bottom: 1rem; }
 .hero .rings { width: 90px; margin: 0 auto 1.25rem; display: block; }
 @media (prefers-reduced-motion: reduce) {
-  .decor { animation: none; }
+  .decor, body::before, body::after { animation: none; }
 }
 .hero .date { font-family: var(--font-heading); font-size: 1.7rem; font-weight: 600; margin: 0 0 0.4rem; }
 .hero .place { margin: 0; color: var(--cream-soft); }
@@ -195,7 +223,8 @@ footer { text-align: center; padding: 0 16px 6rem; }
 footer img { width: 54px; }
 
 @media (max-width: 760px) {
-  body::before {
+  body::before { background: none; }
+  body::after {
     background:
       url('/images/vine-horizontal.svg') left top / 288px 60px repeat-x,
       url('/images/vine-horizontal.svg') left bottom / 288px 60px repeat-x;
