@@ -1,5 +1,5 @@
-// Full-viewport drawing surface for the console easter-egg effects.
-export function createOverlayCanvas() {
+// Full-viewport animation loop for the console easter-egg effects; returns a function that removes it again.
+export function animateOverlay(drawFrame) {
   const canvas = document.createElement('canvas');
   canvas.className = 'effect-canvas';
   document.body.append(canvas);
@@ -11,5 +11,14 @@ export function createOverlayCanvas() {
   };
   resize();
   addEventListener('resize', resize);
-  return context;
+  let frame = requestAnimationFrame(function tick(time) {
+    context.clearRect(0, 0, innerWidth, innerHeight);
+    drawFrame(context, time);
+    frame = requestAnimationFrame(tick);
+  });
+  return () => {
+    cancelAnimationFrame(frame);
+    removeEventListener('resize', resize);
+    canvas.remove();
+  };
 }

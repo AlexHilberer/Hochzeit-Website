@@ -1,10 +1,8 @@
-// Fireworks over a night sky until the page reloads, started from the console easter egg.
-import { createOverlayCanvas } from './canvas.js';
+// Fireworks over a night sky, started from the console easter egg.
+import { animateOverlay } from './canvas.js';
 
 const COLORS = ['#f3d9a4', '#d2b072', '#f6d3cc', '#e29a90', '#fffaf0'];
 const GRAVITY = 0.045;
-let isRunning = false;
-
 const random = (min, max) => min + Math.random() * (max - min);
 
 function launch(rockets) {
@@ -28,21 +26,17 @@ function draw(context, x, y, radius, color, alpha) {
   context.fill();
 }
 
-export function startFireworks() {
-  if (isRunning) return;
-  isRunning = true;
+export function start() {
   document.documentElement.classList.add('nacht');
-  const context = createOverlayCanvas();
 
   const rockets = [];
   let particles = [];
   let nextLaunch = 0;
-  const tick = (time) => {
+  const stop = animateOverlay((context, time) => {
     if (time > nextLaunch) {
       launch(rockets);
       nextLaunch = time + random(250, 800);
     }
-    context.clearRect(0, 0, innerWidth, innerHeight);
     context.globalCompositeOperation = 'lighter';
     for (let i = rockets.length - 1; i >= 0; i--) {
       const rocket = rockets[i];
@@ -63,8 +57,10 @@ export function startFireworks() {
       draw(context, particle.x, particle.y, 2.6 * particle.life + 0.6, particle.color, Math.max(0, particle.life));
     }
     particles = particles.filter((particle) => particle.life > 0);
-    requestAnimationFrame(tick);
+  });
+  return () => {
+    stop();
+    document.documentElement.classList.remove('nacht');
   };
-  requestAnimationFrame(tick);
 }
 

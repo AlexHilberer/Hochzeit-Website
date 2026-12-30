@@ -5,7 +5,8 @@ const WEDDING = new Date('2027-08-21T14:00:00+02:00');
 const GOLD = 'color:#d2b072';
 const MUTED = 'color:#9a8a74';
 const ERROR = 'color:#ffb4a6';
-const EFFECTS = { feuerwerk: ['./fireworks.js', 'startFireworks', '🎆'], party: ['./party.js', 'startParty', '🪩'] };
+const EFFECTS = { feuerwerk: ['./fireworks.js', '🎆'], party: ['./party.js', '🪩'] };
+const stopEffects = {};
 
 const DIAMOND = String.raw`
               *   .   *
@@ -66,19 +67,19 @@ window.login = (username, password) => {
   return '🔑';
 };
 
-async function startEffect(name) {
-  const [path, start] = EFFECTS[name];
-  (await import(path))[start]();
-}
-
-for (const [name, [, , emoji]] of Object.entries(EFFECTS)) {
+for (const [name, [path, emoji]] of Object.entries(EFFECTS)) {
   window[name] = () => {
-    api('rsvp').then((result) => {
+    if (stopEffects[name]) {
+      stopEffects[name]();
+      delete stopEffects[name];
+      return '🌙';
+    }
+    api('rsvp').then(async (result) => {
       if (!result.ok) {
         console.log('%c🔒 Psst… nur für geladene Gäste.', ERROR);
         return;
       }
-      startEffect(name);
+      stopEffects[name] = (await import(path)).start();
     });
     return emoji;
   };
