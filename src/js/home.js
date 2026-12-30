@@ -1,18 +1,23 @@
 import { api, errorText } from './api.js';
 
+api('warm-up');
+
 const form = document.getElementById('login-form');
 const errorElement = document.getElementById('login-error');
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const button = form.querySelector('button');
+  const label = button.textContent;
   button.disabled = true;
+  button.textContent = 'Anmelden …';
   errorElement.textContent = '';
   const result = await api('login', {
     method: 'POST',
     body: { username: form.username.value, password: form.password.value },
   });
   button.disabled = false;
+  button.textContent = label;
   if (result.ok) {
     window.location.href = '/anmeldung';
   } else {

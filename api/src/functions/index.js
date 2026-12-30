@@ -47,6 +47,7 @@ function route(name, methods, path, handler) {
 
 route('login', ['POST'], 'login', guest.login);
 route('logout', ['POST'], 'logout', guest.logout);
+route('warmUp', ['GET'], 'warm-up', guest.warmUp);
 route('rsvpGet', ['GET'], 'rsvp', guest.getRsvp);
 route('rsvpPut', ['PUT'], 'rsvp', guest.putRsvp);
 route('adminLogin', ['POST'], 'manage/login', admin.login);

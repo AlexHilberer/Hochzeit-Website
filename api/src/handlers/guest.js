@@ -28,6 +28,12 @@ export function createGuestHandlers({ store, config, now = () => new Date(), fai
       return { status: 200, jsonBody: { ok: true }, cookies: [sessionCookie(GUEST_COOKIE, token, GUEST_SESSION_SECONDS)] };
     },
 
+    // Called when the home page opens so the cold-started API and DB client are ready by login time.
+    async warmUp() {
+      await store.getById('warm-up');
+      return { status: 204 };
+    },
+
     async logout() {
       return { status: 200, jsonBody: { ok: true }, cookies: [clearedCookie(GUEST_COOKIE), clearedCookie(ADMIN_COOKIE)] };
     },

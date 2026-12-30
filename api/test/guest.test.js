@@ -78,6 +78,11 @@ test('putRsvp is locked after the deadline', async () => {
   assert.equal((await handlers.putRsvp({ cookies, body: validAnswers })).status, 403);
 });
 
+test('warmUp touches the store and returns no content', async () => {
+  const { handlers } = await setup();
+  assert.equal((await handlers.warmUp()).status, 204);
+});
+
 test('logout clears the session cookies', async () => {
   const { handlers } = await setup();
   const response = await handlers.logout();
