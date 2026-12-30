@@ -38,17 +38,9 @@ window.countdown = () => {
   return Date.now() >= WEDDING ? 'Heute ist der Tag! 🥂' : '⏳';
 };
 
-window.ja = () => {
-  console.log(
-    '%cHTTP/1.1 201 Created\n%cLocation: /anmeldung\nX-Mood: überglücklich\n\n%cSchön, dass ihr dabei seid! Die echte Zusage aber bitte übers Formular 😉',
-    `${GOLD};font-weight:bold`, MUTED, 'color:inherit',
-  );
-  return '🎉';
-};
-
 console.log(`%c${RINGS}`, `${GOLD};font-family:monospace;line-height:1.1`);
 console.log('%cLena & Alexander', `${GOLD};font-family:Georgia,serif;font-size:28px;font-style:italic`);
 console.log(
-  '%cNa, F12 gedrückt? 👀 Dann seid ihr hier genau richtig.\n\n%c  hochzeit()   %calles Wichtige als Tabelle\n%c  countdown()  %cwie lange noch?\n%c  ja()         %cprobiert es aus',
-  'font-size:14px', GOLD, MUTED, GOLD, MUTED, GOLD, MUTED,
+  '%cNa, F12 gedrückt? 👀 Dann seid ihr hier genau richtig.\n\n%c  hochzeit()   %calles Wichtige als Tabelle\n%c  countdown()  %cwie lange noch?',
+  'font-size:14px', GOLD, MUTED, GOLD, MUTED,
 );
