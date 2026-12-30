@@ -4,7 +4,7 @@ import { api, errorText } from './api.js';
 const WEDDING = new Date('2027-08-21T14:00:00+02:00');
 const GOLD = 'color:#d2b072';
 const MUTED = 'color:#9a8a74';
-const BANNER = 'background:#3a2618;color:#f3d9a4;font-size:18px;font-weight:bold;padding:10px 18px;border:2px solid #d2b072;border-radius:8px';
+const BANNER = 'background:#3a2618;color:#f3d9a4;font-size:18px;font-weight:bold;line-height:2;padding:0 14px;border:2px solid #d2b072;border-radius:6px';
 const ERROR = 'color:#ffb4a6';
 const EFFECTS = { feuerwerk: ['./fireworks.js', '🎆'], party: ['./party.js', '🪩'] };
 const stopEffects = {};
